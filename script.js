@@ -397,141 +397,187 @@ document.addEventListener('DOMContentLoaded', () => {
      ========================================================================== */
   const projectStories = {
     token: {
-      title: 'Token Efficient — Multi-Agent LLM System',
+      title: 'Token Efficient: Multi-Agent LLM System',
       category: 'Multi-Agent Systems & LLM Research',
       body: `
         <h4>The Challenge</h4>
-        <p>In iterative multi-agent architectures (MAS), LLM reasoning chains scale quadratically with task complexity, driving up inference latency and API token expenditures to unsustainable levels.</p>
+        <p>Agents in a workflow often resend the same facts and reports at every step, which raises token cost. Summarizing can cut that cost, but it can also drop a constraint or change a number.</p>
 
         <h4>The Solution</h4>
-        <p>Architected a cooperative multi-agent system combining <strong>LangGraph</strong> for stateful graph orchestration, local <strong>Ollama (Llama 3)</strong> for offline inference, and deterministic Python verification routines. The deterministic validators intercept agent outputs, directly checking formatting and logic constraints before invoking downstream reasoning steps.</p>
+        <p>A <strong>LangGraph</strong> workflow runs <strong>Llama 3</strong> locally with <strong>Ollama</strong>. Python compresses the context without using any LLM tokens, replaces some specialist calls with exact calculations, and validates each claim before the next agent sees it. The test case is choosing the cheapest eligible shipping quotation.</p>
 
-        <h4>Key Results & Metrics</h4>
+        <h4>Results</h4>
         <ul>
-          <li><strong>57% Reduction in Token Consumption</strong>: Validated across synthetic and domain-specific benchmarks compared to unstructured iterative prompting.</li>
-          <li><strong>137 Comprehensive Unit Tests</strong>: Ensuring robust agent transitions, error recovery, and zero hallucinated schema deviations.</li>
-          <li><strong>Production-Ready Stack</strong>: Fully containerized with Docker, exposed via an asynchronous FastAPI microservice backend with an interactive web UI.</li>
+          <li><strong>52% fewer tokens on average</strong> over six runs, from 43% to 57%.</li>
+          <li><strong>18 of 18 decisions validated</strong> in that campaign.</li>
+          <li><strong>147 automated tests</strong>, a FastAPI backend and a web dashboard to compare runs.</li>
         </ul>
+        <img src="screenshots/real/token-tokens.jpg" alt="Token use by agent" loading="lazy" style="width: 100%; border-radius: 8px; margin-top: 0.6rem;"/>
       `,
       footer: `
-        <a href="./rapport_last.pdf" target="_blank" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">View PFA Report 📄</a>
-        <a href="https://github.com/abdelkaderelassali" target="_blank" class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">GitHub Repo ↗</a>
+        <a href="./rapport_last.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">View Report</a>
+        <a href="https://github.com/abdelkaderelassali/Token-Efficient-Multi-Agent" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">GitHub Repo ↗</a>
       `
     },
 
-    logistics: {
-      title: 'Smart Logistics Multi-Agent Orchestrator',
-      category: 'Generative AI & Agentic RAG',
+    retainiq: {
+      title: 'RetainIQ: Churn Prediction Platform',
+      category: 'Big Data & Machine Learning',
       body: `
         <h4>The Challenge</h4>
-        <p>Global supply chain logistics decisions require reconciling massive volumes of unstructured shipping manifests, multimodal transport delays, and dynamic routing exceptions in near-real-time.</p>
+        <p>A retention team cannot call every customer. It needs to know who is likely to leave in the next 30 days, which action to take, and how to stay within budget.</p>
 
         <h4>The Solution</h4>
-        <p>Engineered an autonomous Multi-Agent System (MAS) comprising 4 specialized expert agents orchestrated through <strong>LangGraph</strong>. Built a Retrieval-Augmented Generation (RAG) pipeline leveraging <strong>LlamaIndex</strong> and <strong>ChromaDB</strong> vector database to index and query internal freight documents with sub-second retrieval.</p>
+        <p>New rows flow from PostgreSQL through <strong>Debezium</strong> and <strong>Kafka</strong> to <strong>Spark</strong>, then into a <strong>Delta Lake</strong> lakehouse (Bronze, Silver, Gold) with 22 quality checks. Three Spark MLlib models are compared, <strong>Airflow</strong> runs the pipeline, <strong>MLflow</strong> tracks the models and <strong>Grafana</strong> monitors it.</p>
 
-        <h4>Key Results & Metrics</h4>
+        <h4>Results</h4>
         <ul>
-          <li><strong>4 Autonomous Specialized Agents</strong>: Task Dispatcher, Route Optimizer, Incident Analyzer, and SLA Compliance Auditor.</li>
-          <li><strong>Real-Time Geospatial Visualizer</strong>: Interactive Leaflet map dashboard visualizing fleet telemetry and automated rerouting decisions.</li>
-          <li><strong>High-Speed Groq Llama 3.1 Inference</strong>: Achieving ultra-fast response times for time-critical maritime and land transport scenarios.</li>
+          <li><strong>ROC AUC of 0.84</strong> on the test period, measured on synthetic data.</li>
+          <li><strong>10 million rows in 500 seconds</strong>, from Bronze to scores, on one machine.</li>
+          <li><strong>5.5 seconds</strong> median delay from PostgreSQL to Bronze.</li>
+          <li>React dashboard and a local AI assistant that answers in French.</li>
         </ul>
+        <img src="screenshots/real/retainiq-decision.jpg" alt="RetainIQ decision center" loading="lazy" style="width: 100%; border-radius: 8px; margin-top: 0.6rem;"/>
       `,
       footer: `
-        <a href="./rapport (9).pdf" target="_blank" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">View Project Report 📄</a>
-        <a href="https://github.com/abdelkaderelassali" target="_blank" class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">GitHub Repo ↗</a>
-        <a href="https://github.com/abdelkaderelassali" target="_blank" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">GitHub Repo ↗</a>
+        <a href="./rapport_retainiq.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">View Report</a>
+        <a href="https://github.com/abdelkaderelassali/Retainiq" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">GitHub Repo ↗</a>
       `
     },
 
     smartreco: {
-      title: 'SmartReco — Hybrid Recommendation & Visual Search',
+      title: 'SmartReco: Recommendations & AI Shopping Assistant',
       category: 'Deep Learning & Recommendation Systems',
       body: `
         <h4>The Challenge</h4>
-        <p>Traditional e-commerce recommendation engines suffer from severe cold-start penalties for new items and fail to capture user visual intent when shopping for fashion and lifestyle products.</p>
+        <p>Shoppers struggle to find the right product in a large catalogue, and a new visitor has no history to base recommendations on.</p>
 
         <h4>The Solution</h4>
-        <p>Developed a dual-engine hybrid architecture: collaborative filtering using <strong>Singular Value Decomposition (SVD)</strong> combined with content-based filtering (TF-IDF metadata extraction), paired with a deep convolutional neural network (<strong>CNN ResNet50</strong>) for visual embeddings and reverse-image catalog search.</p>
+        <p>Similar products come from <strong>TF-IDF</strong>, personal picks from <strong>SVD</strong>, and a popularity score covers new visitors. <strong>ResNet50</strong> finds products from a photo. A local <strong>Qwen 2.5</strong> assistant searches, compares and adds to the cart through tool calls, so products and prices come from the database.</p>
 
-        <h4>Key Results & Metrics</h4>
+        <h4>Results</h4>
         <ul>
-          <li><strong>Visual Feature Embeddings</strong>: Pre-trained ResNet50 backbone extracting 2048-dimensional embeddings to perform cosine similarity nearest-neighbor image retrieval.</li>
-          <li><strong>Decoupled Architecture</strong>: Ultra-fast React + Vite single-page application with reactive state handled by Nanostores, communicating via REST with a Flask API backend.</li>
-          <li><strong>Cold-Start Mitigation</strong>: Automatic fallback from matrix factorization to visual & metadata-based recommendations when user history is scarce.</li>
+          <li><strong>83% relevant results</strong> in the top 5 for image search, against 19% at random. A result counts as relevant when it is in the same category (94 images).</li>
+          <li><strong>79% relevant results</strong> in the top 5 for similar products.</li>
+          <li>React and Flask app with cart, orders and an admin area.</li>
         </ul>
+        <img src="screenshots/real/smartreco-visual.jpg" alt="Image search results in SmartReco" loading="lazy" style="width: 100%; border-radius: 8px; margin-top: 0.6rem;"/>
       `,
       footer: `
-        <a href="https://github.com/abdelkaderelassali" target="_blank" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">GitHub Repo ↗</a>
-        <a href="./rapport_smartreco.pdf" target="_blank" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">View Report (85 pages) 📄</a>
-        <a href="https://github.com/abdelkaderelassali" target="_blank" class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">GitHub Repo ↗</a>
+        <a href="./rapport_smartreco_2026.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">View Report</a>
+        <a href="https://github.com/abdelkaderelassali/Shop-Smarter-with-AI-Logic" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">GitHub Repo ↗</a>
       `
     },
 
-    churn: {
-      title: 'Customer Churn Predictive Pipeline',
-      category: 'Machine Learning & Predictive Analytics',
+    autoinspect: {
+      title: 'AutoInspect AI: Car Body Quality Control',
+      category: 'Computer Vision & Explainable AI',
       body: `
         <h4>The Challenge</h4>
-        <p>Anticipating customer attrition before cancellation requires extracting subtle behavioral signals across high-dimensional, imbalanced customer datasets containing missing values and non-linear interactions.</p>
+        <p>Checking car body parts by eye is tiring and subjective, and the size of a defect is hard to measure.</p>
 
         <h4>The Solution</h4>
-        <p>Built an end-to-end machine learning classification pipeline over 10,000+ customer records. The pipeline includes extensive exploratory data analysis (EDA), automated outlier detection, missing-value imputation, one-hot encoding, and feature importance analysis.</p>
+        <p>A pre-trained <strong>YOLO</strong> segmentation model outlines each defect, and <strong>PatchCore</strong>, fitted on defect-free parts, flags anything unusual. <strong>Grad-CAM and LayerCAM</strong> heatmaps show what the model looked at. A rule engine then returns compliant, non-compliant or manual review.</p>
 
-        <h4>Key Results & Metrics</h4>
+        <h4>Results</h4>
         <ul>
-          <li><strong>85% Classification Accuracy</strong>: Trained and tuned Random Forest and Logistic Regression models with cross-validation and hyperparameter optimization.</li>
-          <li><strong>Feature Importance Insights</strong>: Identified key churn drivers (contract duration, monthly charges, customer service interaction frequency) for targeted business retention actions.</li>
-          <li><strong>Robust ROC-AUC Score</strong>: Validated performance against severe class imbalance using stratified k-fold splits.</li>
+          <li><strong>1.4 to 2.7 seconds per image</strong> on CPU for the full pipeline.</li>
+          <li><strong>18 of 18 automated tests</strong> passing.</li>
+          <li>React dashboard with history, operator review and PDF inspection sheets.</li>
+        </ul>
+        <img src="screenshots/real/autoinspect-dashboard.jpg" alt="AutoInspect AI quality dashboard" loading="lazy" style="width: 100%; border-radius: 8px; margin-top: 0.6rem;"/>
+      `,
+      footer: `
+        <a href="./rapport_autoinspect.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">View Report</a>
+        <a href="https://github.com/abdelkaderelassali/autoinspect-ai-" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">GitHub Repo ↗</a>
+      `
+    },
+
+    pitchvision: {
+      title: 'PitchVision: Football Video Analysis',
+      category: 'Computer Vision & Video Tracking',
+      body: `
+        <h4>The Challenge</h4>
+        <p>Amateur clubs film their matches but get no measurements from the video. Professional tracking systems need several cameras and a large budget.</p>
+
+        <h4>The Solution</h4>
+        <p>Pre-trained <strong>YOLO</strong> models and <strong>ByteTrack</strong> follow the players and the ball. A <strong>homography</strong> converts pixels into metres on the pitch, and classic image processing refines the pitch lines, camera motion and ball position.</p>
+
+        <h4>Results</h4>
+        <ul>
+          <li>Distance, top speed and sprints for each player, plus formations and passes.</li>
+          <li>2D and 3D replay with an offside line drawn on the video.</li>
+          <li><strong>39 automated tests</strong> passing.</li>
+        </ul>
+        <img src="screenshots/real/pitchvision-tactics.jpg" alt="PitchVision tactics page" loading="lazy" style="width: 100%; border-radius: 8px; margin-top: 0.6rem;"/>
+      `,
+      footer: `
+        <a href="./rapport_pitchvision.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">View Report</a>
+      `
+    },
+
+    logistics: {
+      title: 'Smart Logistics: Multi-Agent Assistant',
+      category: 'Multi-Agent Systems & RAG',
+      body: `
+        <h4>The Challenge</h4>
+        <p>Planning a delivery means combining truck capacity, maintenance, road rules and city access hours, often spread across internal documents.</p>
+
+        <h4>The Solution</h4>
+        <p><strong>LangGraph</strong> runs four agents in sequence. A RAG pipeline with <strong>LlamaIndex</strong> and <strong>ChromaDB</strong> gives them the relevant internal rules.</p>
+
+        <h4>Results</h4>
+        <ul>
+          <li><strong>Four agents</strong>: research, analysis, validation and writing.</li>
+          <li>React and Leaflet map with estimated distance, time, fuel and toll cost.</li>
+          <li>FastAPI backend with Groq for LLM inference.</li>
         </ul>
       `,
       footer: `
-        <a href="https://github.com/abdelkaderelassali" target="_blank" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">GitHub Repo ↗</a>
+        <a href="https://github.com/abdelkaderelassali/logistics-ai" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">GitHub Repo ↗</a>
       `
     },
 
     press: {
-      title: 'Real-Time Data Engineering Pipeline — Press Intelligence',
+      title: 'NewsLake: Press Data Pipeline',
       category: 'Big Data & Streaming ETL',
       body: `
         <h4>The Challenge</h4>
-        <p>Aggregating and processing continuous real-time news publications across dozens of online media outlets requires high-throughput decoupled ingestion, fault-tolerant transformation, and scalable object storage.</p>
+        <p>News sites publish far too many articles to follow by hand, in different formats and languages.</p>
 
         <h4>The Solution</h4>
-        <p>Engineered a distributed streaming pipeline: autonomous Python scrapers publish raw article payloads into partitioned <strong>Apache Kafka</strong> messaging topics. <strong>Apache Airflow</strong> schedules and orchestrates automated cleansing DAGs, persisting structured parquet datasets into a high-performance <strong>MinIO</strong> S3-compatible data lake.</p>
+        <p>Python scrapers send articles from sources such as Hespress and BBC News to <strong>Kafka</strong>. <strong>Airflow</strong> runs the hourly pipeline that cleans the data in <strong>MinIO</strong> and loads it into <strong>PostgreSQL</strong> for <strong>Metabase</strong> dashboards.</p>
 
-        <h4>Key Results & Metrics</h4>
+        <h4>Results</h4>
         <ul>
-          <li><strong>Fault-Tolerant Streaming</strong>: Decoupled producer-consumer architecture handling intermittent network drops and burst ingestion without data loss.</li>
-          <li><strong>Automated Orchestration</strong>: Airflow DAGs managing deduplication, language normalization, and metadata tagging on regular schedules.</li>
-          <li><strong>Scalable Data Lake</strong>: Integrated MinIO for cost-efficient, S3-compliant distributed object storage ready for downstream analytics and NLP models.</li>
+          <li>Three quality gates: title, date and content length. Rejected articles are kept apart, not lost.</li>
+          <li>Dashboards for trending topics, top keywords and articles per source.</li>
+          <li>The whole platform runs with Docker Compose.</li>
         </ul>
+        <img src="screenshots/real/newslake-airflow.jpg" alt="NewsLake pipeline in Airflow" loading="lazy" style="width: 100%; border-radius: 8px; margin-top: 0.6rem;"/>
       `,
       footer: `
-        <a href="https://github.com/abdelkaderelassali" target="_blank" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">GitHub Repo ↗</a>
-        <a href="./presentation_press_bigdata.pdf" target="_blank" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">View Presentation Slides 📊</a>
-        <a href="https://github.com/abdelkaderelassali" target="_blank" class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">GitHub Repo ↗</a>
+        <a href="./presentation_press_bigdata.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">View Slides</a>
+        <a href="https://github.com/abdelkaderelassali/project_archi" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">GitHub Repo ↗</a>
       `
     },
 
     moodle: {
-      title: 'Enterprise LMS Platform & Educational Infrastructure',
-      category: 'Infrastructure & DevOps · 1st Prize Winner',
+      title: 'Moodle Learning Platform',
+      category: 'Deployment · 1st Prize Winner',
       body: `
-        <h4>The Context & Challenge</h4>
-        <p>EMSI Summer Internship Competition: deploying and tuning a high-concurrency enterprise Moodle learning management system capable of reliably serving campus-wide concurrent student examinations and coursework.</p>
+        <h4>The Challenge</h4>
+        <p>The EMSI Summer Internship Competition ran from July to September 2025. The project was to put an online learning platform in place.</p>
 
         <h4>The Solution</h4>
-        <p>Designed and deployed a hardened Linux server environment running Moodle with optimized MySQL/MariaDB database connection pooling, Redis in-memory session caching, and strict role-based access control (RBAC). Conducted rigorous load testing and automated backup procedures.</p>
+        <p>Deployed and configured <strong>Moodle</strong> to manage online courses.</p>
 
-        <h4>Key Results & Metrics</h4>
+        <h4>Results</h4>
         <ul>
-          <li><strong>🥇 1st Prize Winner</strong>: Awarded 1st place in the EMSI Summer Internship Competition for technical excellence, architecture robustness, and professional defense.</li>
-          <li><strong>High Concurrency Resilience</strong>: Optimized PHP-FPM worker pools and database indexes to minimize query response latency during peak traffic spikes.</li>
-          <li><strong>Zero Downtime Backups</strong>: Automated cron snapshot procedures preserving pedagogical assets and database integrity.</li>
+          <li><strong>1st Prize</strong> at the EMSI Summer Internship Competition.</li>
         </ul>
       `,
       footer: `
-        <a href="https://github.com/abdelkaderelassali" target="_blank" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">GitHub Profile ↗</a>
       `
     }
   };
